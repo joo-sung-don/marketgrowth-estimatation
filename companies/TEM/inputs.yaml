@@ -1,0 +1,268 @@
+# Tempus AI Inc. (NASDAQ: TEM) — 10Y CAGR 추정 입력
+# 작성일: 2026-04-26
+# Base year: 2025 (preliminary 실적, 2025 10-K는 2026년 2월 후 audit 완료)
+# Organic only (Ambry M&A 효과 제거)
+
+company:
+  ticker: "TEM"
+  exchange: "NASDAQ"
+  name: "Tempus AI, Inc."
+  cik: "1717115"                       # SEC EDGAR identifier
+  reporting_currency: "USD"
+  fiscal_year_end: "12-31"
+  base_year: 2025
+  ipo_date: "2024-06-14"
+  industry_template: "healthcare_ai_hybrid"
+  description: |
+    Precision medicine + healthcare AI 기업.
+    Genomic diagnostics(Oncology, Hereditary)와 Data Licensing(제약·연구) 두 사업 운영.
+    2024년 6월 NASDAQ IPO. 2024년 11월 Ambry Genetics 인수 (hereditary 검사 확대).
+
+base_year_revenue:
+  reported_total_usd_mm: 1270           # 2025 preliminary (회사 IR 발표)
+  reported_yoy_growth: 0.83
+  organic_yoy_growth: 0.30              # 회사 발표 기준 (Ambry 제외)
+  fy2024_total_usd_mm: 693              # 1270 / 1.83
+  ambry_contribution_2025_usd_mm: 369   # 1270 - (693 × 1.30)
+
+  segments_reported_2025:
+    genomics_diagnostics_usd_mm: 955    # Diagnostics (전사 +111%)
+    data_and_applications_usd_mm: 316   # Data & Applications (+31% organic)
+    note: "Diagnostics 111% growth 중 Ambry 효과 큼. Data는 전부 organic."
+
+  segments_organic_2025:
+    genomics_diagnostics_usd_mm: 585    # 901 (organic total) - 316 (data)
+    data_and_applications_usd_mm: 316   # 100% organic
+    organic_total_usd_mm: 901
+    note: |
+      Genomics organic 2025 revenue = $585M = $452M × 1.29 (revenue growth)
+      Side-check: Oncology volume +26% + Hereditary volume +29% (회사 발표 [S5])
+      ⚠ 좌변(+29% revenue)과 우변(+26%/+29% volume)이 일치하는 것은 ASP flat 가정 하에서만 성립.
+      Consistent under flat-ASP assumption. ASP 변화 시 격차 발생 가능.
+
+  source_links:
+    - "https://www.tempus.com/news/tempus-announces-preliminary-fourth-quarter-and-full-year-2025-results/"
+    - "https://investors.tempus.com/static-files/1365a917-96c8-4299-afde-5f0a035b96ff (Q3 2025 IR)"
+
+assumptions:
+  forecast_horizon_years: 10            # 2026-2035
+  output_currency: "USD"
+  price_basis: "nominal"
+  fx_assumption: "n/a (functional currency = reporting currency = USD)"
+  inflation_assumption: "IMF WEO US CPI 평균 2.3%"
+  organic_only: true                    # 미래 M&A 가정 불포함
+  cycle_sensitive: false                # 헬스케어 진단·데이터는 경기 cycle 영향 적음
+  base_year_cycle_normal: true          # 2025는 IPO 직후 정상 성장 단계 (cycle peak/trough 아님)
+
+# ==========================================
+# Top-Down (Phase 1 입력)
+# ==========================================
+
+top_down:
+
+  # 접근 (a): 통합 TAM 사용 — 단순화
+  approach_a_combined_tam:
+    market_definition: "Precision Medicine (global, 통합 TAM)"
+    base_year_market_size_usd_bn:
+      sources:
+        - source: "Precedence Research (2025)"
+          value_2025_usd_bn: 119.0
+          cagr_to_2035: 0.1626
+          value_2035_usd_bn: 537.2
+        - source: "Towards Healthcare (2025)"
+          value_2025_usd_bn: 118.5
+          cagr_to_2035: 0.1635
+          value_2035_usd_bn: 538.8
+        - source: "Mordor Intelligence (2025-2030)"
+          value_2025_usd_bn: 110.7
+          cagr_to_2030: 0.1403
+        - source: "Research Nester (2025)"
+          value_2025_usd_bn: 108.9
+          cagr_to_2035: 0.1530
+      consensus_2025_usd_bn: 114.3      # 4개 소스 평균
+      consensus_cagr_2025_2035: 0.155   # 평균
+    company_share_2025: 0.0079          # 901M / 114,300M = 0.79%
+    share_path:
+      bear: [0.0079, 0.0070]            # 점유율 소폭 축소 (경쟁 심화)
+      base: [0.0079, 0.0150]            # 점진적 점유율 확대
+      bull: [0.0079, 0.0250]            # 시장 침투 가속
+    share_ceiling: 0.05                 # Precision Medicine 통합 TAM 기준 5%면 매우 큼
+    notes: |
+      Precision Medicine은 광의 TAM (제약·검사·소프트웨어 모두 포함)이라 Tempus addressable market과
+      직접 일치하지 않음. SAM은 Genomic testing + Healthcare AI/Data subset (~$70-80B 추정).
+
+  # 접근 (b): 부문별 시장 분리
+  approach_b_segment_markets:
+    genomics_market:
+      definition: "Precision Genomic Testing (global)"
+      sources:
+        - source: "Precedence (2025)"
+          value_2025_usd_bn: 17.9
+          cagr_to_2034: 0.1488
+        - source: "Reports&Reports — Genomic Biomarkers (2030)"
+          value_2030_usd_bn: 50.3
+          cagr: 0.116
+        - source: "MarketsandMarkets — Genetic Testing"
+          value_2025_usd_bn: 37.3
+          cagr_to_2034: 0.1085
+      consensus_cagr_2025_2035: 0.125   # 정밀유전체 + 일반 유전자검사 중간
+      genomics_share_2025: 0.0327       # 585M / 17,900M (정밀유전체 기준)
+      genomics_share_path:
+        bear: [0.033, 0.030]
+        base: [0.033, 0.060]
+        bull: [0.033, 0.090]
+      genomics_share_ceiling: 0.20      # 종양학 분자진단 fragmented
+
+    data_market:
+      definition: "AI in Healthcare (global) — RWE/data licensing subset"
+      sources:
+        - source: "MarketsandMarkets (2025-2030)"
+          value_2025_usd_bn: 21.7
+          cagr_to_2030: 0.386
+        - source: "Precedence (2024-2034)"
+          value_2034_usd_bn: 613.8
+          cagr: 0.380
+      addressable_share_of_total_ai_health: 0.30   # ⚠ ANALYST ASSUMPTION (출처 없음). data licensing은 AI 헬스 중 일부.
+      addressable_share_source: "analyst_assumption_no_external_citation"
+      addressable_share_sensitivity:               # advisor 검토 반영 — 영향 큼
+        bear_15pct:
+          data_market_2025_usd_bn: 3.25
+          implied_current_share: 0.097             # 316M / 3,250M — 이미 ceiling 20%의 절반
+          bull_2035_data_revenue_usd_mm: 3588      # 13% × $27.6B
+        base_30pct:                                # 채택값
+          data_market_2025_usd_bn: 6.5
+          implied_current_share: 0.0486
+          bull_2035_data_revenue_usd_mm: 7176      # 13% × $55.2B
+        bull_45pct:
+          data_market_2025_usd_bn: 9.77
+          implied_current_share: 0.0323
+          bull_2035_data_revenue_usd_mm: 10783     # 13% × $82.95B
+      data_addressable_market_2025_usd_bn: 6.5     # 21.7 × 0.30 (base 채택)
+      consensus_cagr_2025_2035: 0.30    # AI 시장 +38%지만 data licensing subset은 보수
+      data_share_2025: 0.0486           # 316M / 6,500M (base 채택값 기준)
+      data_share_path:
+        bear: [0.049, 0.040]
+        base: [0.049, 0.080]
+        bull: [0.049, 0.130]
+      data_share_ceiling: 0.20
+
+# ==========================================
+# Bottom-Up (Phase 2 입력)
+# ==========================================
+
+bottom_up:
+
+  genomics_diagnostics:
+    label: "Genomic Diagnostics (Oncology + Hereditary)"
+    base_revenue_2025_usd_mm: 585       # organic
+    sub_drivers:
+      oncology:
+        base_revenue_estimate_usd_mm: 380
+        volume_growth_2025: 0.26        # 회사 발표
+        avg_price_path_yoy:
+          bear: 0.00
+          base: 0.02
+          bull: 0.04
+        volume_path_yoy_y1_5:
+          bear: 0.10
+          base: 0.18
+          bull: 0.25
+        volume_path_yoy_y6_10:
+          bear: 0.05
+          base: 0.10
+          bull: 0.15
+      hereditary:
+        base_revenue_estimate_usd_mm: 165
+        volume_growth_2025: 0.29
+        note: "Ambry 인수 직접 부문이지만 organic 부분만 사용"
+        avg_price_path_yoy:
+          bear: -0.02                   # 보험사 압박
+          base: 0.00
+          bull: 0.02
+        volume_path_yoy_y1_5:
+          bear: 0.08
+          base: 0.15
+          bull: 0.22
+        volume_path_yoy_y6_10:
+          bear: 0.04
+          base: 0.08
+          bull: 0.12
+      other:
+        base_revenue_estimate_usd_mm: 40
+        growth_path:
+          bear: [0.05, 0.03]
+          base: [0.10, 0.05]
+          bull: [0.15, 0.08]
+    resource_constraint_check:
+      lab_capacity: "현재 가동률 약 60-70% 추정. 향후 5년 capacity 확장 가능 (capex 연간 $50-80M)."
+      sales_force: "2025년 약 350명 종양학 영업. 매출 2배 성장 시 600+ 필요. 인력 ramp lead time 12-18개월."
+
+  data_and_applications:
+    label: "Data & Applications (Data Licensing + AI Applications)"
+    base_revenue_2025_usd_mm: 316
+    sub_drivers:
+      data_licensing:
+        base_revenue_estimate_usd_mm: 250
+        active_pharma_contracts_2025: 200
+        avg_contract_value_usd_mm: 1.25
+        nrr_assumption:
+          bear: 1.00
+          base: 1.10
+          bull: 1.20
+        new_contract_growth_y1_5:
+          bear: 0.10
+          base: 0.20
+          bull: 0.30
+        new_contract_growth_y6_10:
+          bear: 0.05
+          base: 0.10
+          bull: 0.15
+      ai_applications:
+        base_revenue_estimate_usd_mm: 66
+        growth_path:
+          bear: [0.30, 0.15]            # AI 응용 초기 — 폭발적 가능성
+          base: [0.50, 0.25]
+          bull: [0.80, 0.40]
+    resource_constraint_check:
+      data_engineering: "데이터 엔지니어 약 200명. 신규 use case 추가는 조직 확장 속도가 병목."
+      regulatory: "EU AI Act, FDA SaMD 가이드라인 준수 비용 증가 예상 — Bull case에서도 cap 필요."
+
+# ==========================================
+# Sanity Check 설정 (Phase 3에서 lib/checks.py가 읽을 형식)
+# ==========================================
+
+sanity_checks:
+  - name: share_ceiling
+    rule: "각 부문 점유율 path가 share_ceiling을 초과하지 않음"
+  - name: segment_sum_match
+    rule: "Genomics organic + Data organic = 901 ± 5%"
+  - name: currency_consistency
+    rule: "TD market(USD), BU revenue(USD) 모두 명목 USD — 일치"
+  - name: fx_inflation_consistency
+    rule: "Tempus는 USD functional currency, FX 영향 거의 없음. CPI 일관성만 check."
+
+# ==========================================
+# Reconciliation 가중치 (Phase 3.5)
+# ==========================================
+
+reconciliation:
+  weight_topdown: 0.4
+  weight_bottomup: 0.6                  # BU가 segment·driver 검증 가능해 신뢰도 높음
+  acceptable_gap_pct: 0.10              # ±10% 이내 = OK
+  blended_method: "weighted_average"
+
+# ==========================================
+# 핵심 가정·리스크 (Phase 4 1-pager에 자동 삽입)
+# ==========================================
+
+key_assumptions:
+  - "Genomics organic CAGR base case 12-13% (volume +15-18%, ASP 0~+2%)"
+  - "Data licensing NRR 110% base case + 신규 계약 +20% Y1-5"
+  - "AI 응용 부문 base case +50% Y1-5 (낮은 base에서 폭발)"
+  - "점유율 ceiling: precision medicine 5%, genomic testing 20%, healthcare AI data 20%"
+  - "M&A 효과 불포함 — 미래 M&A 발생 시 이 추정 위로"
+
+key_risks:
+  - "CMS reimbursement 변화 (LCD revision)로 ASP 하락 위험"
+  - "Foundation Medicine·Guardant·Natera 등 경쟁 심화로 점유율 상승 ceiling 압박"
+  - "Top pharma 고객 1-2개 집중 (Data 부문) — 계약 종료 시 매출 급락 리스크"

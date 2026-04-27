@@ -1,0 +1,124 @@
+# Early-Stage Semiconductor (Pre-Commercial → Commercial Transition)
+# POET Technologies, Aeva, Indie Semiconductor 같은 design-in/production ramp 단계 기업에 재사용
+# Pre-revenue 또는 micro-revenue 기업의 driver-based BU는 본질적으로 시나리오 기반
+
+industry: early_stage_semi
+description: |
+  Design wins → qualification → production ramp 단계의 fabless semiconductor.
+  매출 base가 매우 작거나 거의 0이라 표준 driver-based BU 적용 어려움.
+  Volume × Price 단순 분해보다 "design wins × revenue per win × ramp curve" 형태가 적합.
+  Bear/Bull 시나리오 격차 매우 큼 (binary outcome 가능성).
+
+segments:
+  primary_product:
+    label: "Primary Product Line (Optical Engines / Transceivers / Sensors 등)"
+    revenue_formula: "design_wins × revenue_per_win × ramp_curve(year)"
+    volume_drivers:
+      - active_design_wins             # 누적 design wins 수
+      - production_orders_count
+      - units_shipped_per_year
+      - new_customer_acquisitions
+    price_drivers:
+      - asp_per_unit
+      - product_mix                    # 1.6T vs 800G, leading edge vs trailing
+      - volume_discount_rate           # 대량 주문 시 할인
+    key_kpis:
+      - design_win_to_revenue_lag      # design win → first revenue 통상 12-18개월
+      - production_qualification_rate  # qualification 통과율
+      - top_3_customer_concentration   # early-stage 기업은 1-3개 고객 의존
+      - gross_margin_path              # 0% → positive 전환 시점
+      - cash_burn_rate                 # 매출 ramp 전 자본 소진 속도
+    resource_constraints:
+      - foundry_capacity_allocation    # TSMC, GlobalFoundries 등 외부 fab capacity
+      - engineering_headcount
+      - qualification_timeline         # 새 제품 customer qualify 6-12개월
+      - capital_runway                 # cash on hand / 분기 burn rate
+    share_ceiling_default: 0.05        # 기존 강자(Marvell, Broadcom, Coherent 등) 대비 헤드룸 작음
+    market_definition_hint: "Silicon Photonics 또는 AI Optical Transceiver subset"
+    recommended_market_sources:
+      - "MarketsandMarkets: Silicon Photonics"
+      - "Mordor Intelligence: Silicon Photonics"
+      - "DataM Intelligence: Optical Interconnect in AI Data Centers"
+
+base_year_handling:
+  pre_commercial_warning: |
+    Pre-commercial 기업은 base year 선택이 결과를 크게 좌우.
+    옵션 (a) Latest reported (작은 base, CAGR 비정상적으로 큼)
+    옵션 (b) First commercial year forecast (의미 있으나 추정 불확실)
+    옵션 (c) 두 base 모두 보고 + ramp path explicit
+    **권장: 옵션 (c) — Latest actual을 base로 두되 explicit ramp phase (5년) 분리 표기**
+
+scenario_design:
+  binary_outcome_warning: |
+    Pre-commercial 기업의 Bear/Bull 격차는 본질적으로 매우 큼 (10x+ 가능).
+    이는 "design wins이 production revenue로 전환되는가"의 binary 위험 때문.
+    Bear: design wins 부진 또는 qualification fail 또는 customer 변심
+    Bull: 30K → 200K+ units/year ramp 성공 + 신규 고객 확장
+
+cycle_sensitivity: medium
+  # 데이터센터 capex cycle (2-3년) 영향 + AI infra 투자 cycle 영향
+
+regulatory_dependence: low
+  # 헬스케어·금융 대비 규제 영향 작음 (수출 통제, dual-use 가끔 영향)
+
+# ==========================================
+# v3 추가: Multi-Category Source Recommendations
+# 자세한 인덱스: source_playbook.md
+# ==========================================
+
+recommended_sources_by_category:
+  a_market_research:
+    - "Mordor Intelligence — Silicon Photonics"
+    - "MarketsandMarkets — Silicon Photonics"
+    - "Precedence Research — Silicon Photonics"
+    - "Fortune Business Insights — Silicon Photonics"
+    - "IDTechEx — Silicon Photonics & PIC (일부 paywall)"
+    - "DataM Intelligence — AI Optical Interconnect"
+
+  b_company_ir:
+    - "SEC EDGAR 10-K, 10-Q, S-1 (대상 기업)"
+    - "분기 IR presentation"
+    - "Earnings call transcript"
+    - "회사 production order 발표 (보도자료)"
+    - "캐나다 SEDAR+ (POET 같은 듀얼 listing)"
+
+  c_peer_revenue:
+    optical_components_giants:
+      - "Marvell Technology (silicon photonics, custom semi)"
+      - "Broadcom (optical, ASIC)"
+      - "Coherent (transceiver, laser)"
+      - "Lumentum (transceiver, light source)"
+      - "Cisco / Acacia (coherent optics)"
+      - "Innolight (transceiver — 비상장 가능)"
+      - "Eoptolink (transceiver)"
+      - "Fabrinet (광학 manufacturing)"
+    fabless_or_specialty:
+      - "POET Technologies (자기 자신 또는 직접 비교)"
+      - "Aeva (lidar)"
+      - "Indie Semiconductor (mixed-signal)"
+
+  d_government_regulatory:
+    - "SIA (US Semiconductor Industry Association)"
+    - "SEMI (Semiconductor Equipment and Materials International)"
+    - "IEEE — 표준·기술 발표"
+    - "OFC (Optical Fiber Communication conference)"
+    - "BIS / BLS — 미국 반도체 무역·고용"
+    - "한국 반도체협회 (한국 반도체 기업 분석 시)"
+    - "수출 통제·CHIPS Act 정책 update"
+
+  e_academic_industry:
+    - "LightCounting — 산업 표준 광반도체 시장 분석사 (newsletter 일부 무료)"
+    - "Cignal AI — optical networking 분석"
+    - "OFC Proceedings — 학술 + 산업 발표"
+    - "IEEE Xplore — photonic IC 학술"
+    - "IEEE Photonics Society"
+    - "ECOC (European Conference on Optical Communication)"
+
+  diversity_grade_target: "★★★ Best (5 카테고리 모두 ≥ 1)"
+  notes: |
+    반도체 (특히 광반도체)는 5 카테고리 모두 무료 자원 풍부.
+    특히 (c) Marvell·Broadcom 같은 거대 상장 직접 경쟁사 매출 합산이 강력하고,
+    (e) LightCounting·OFC·IEEE 같은 산업 표준 분석가 자료가 정의·방법론 검증에 유용.
+
+    Pre-commercial 기업의 경우 회사 IR (b)이 더 중요 (production plan 직접 인용).
+    Peer 매출은 직접 비교가 어려울 수 있음 (mature peer vs early-stage 분석 대상).

@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.tox/
+.coverage
+htmlcov/
+.venv/
+venv/
+env/
+
+# Data cache (외부 API 호출 캐시 — Phase B 추가 예정)
+data_cache/
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Excel / temp output (필요 시 수정)
+*.xlsx~
+~$*.xlsx
+
+# Local secrets (API keys, tokens — 향후 추가될 경우)
+.env
+.env.local
+secrets.yaml
+
+# Logs
+*.log
+
+# Claude Code 일부 임시 파일은 추적
+# (산출물·사례·시스템 문서는 모두 커밋 — 학습 자산)

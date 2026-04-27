@@ -1,0 +1,248 @@
+# POET Technologies Inc. (NASDAQ: POET) — 10Y CAGR 추정 입력
+# 작성일: 2026-04-26
+# 특수성: Pre-commercial → Commercial 전환 단계 기업 (2025 매출 $1.07M)
+# Base year 옵션 (a) 2025 actual + (b) 2026E forecast 두 가지 모두 보고
+
+company:
+  ticker: "POET"
+  exchange: "NASDAQ"
+  also_listed: "TSXV:PTK"
+  name: "POET Technologies Inc."
+  reporting_currency: "USD"
+  functional_currency: "USD"
+  fiscal_year_end: "12-31"
+  base_year_actual: 2025
+  base_year_forecast: 2026     # ramp 시작 첫 commercial year
+  industry_template: "early_stage_semi"
+  description: |
+    캐나다 본사 fabless 광반도체 회사 (silicon photonics + photonic integrated circuits).
+    POET Optical Interposer™로 전자/광 디바이스 단일 칩 통합 — AI 데이터센터 광 트랜시버,
+    optical engine (800G/1.6T) 주력. 2025년 production order $5.6M+ 첫 수령으로
+    pre-commercial → commercial 전환 진입. Q4 2025 + 2026 1월 합계 $375M 자본 조달
+    (총 $625M+ 누적) — 외부 fab 확대·M&A 추진 가능.
+
+base_year_revenue:
+  fy2025_actual_usd_mm: 1.07              # 회사 발표 [S1]
+  fy2024_actual_usd_mm: 0.041             # micro
+  fy2025_yoy_growth: 24.95                # +2,494%
+  fy2025_net_loss_usd_mm: -62.96          # 적자 (cash burn)
+  fy2026_estimate_base_case_usd_mm: 35    # 추정 — 회사 발표 production order $5.6M+ + Q4/Q1 신규 + 2H 2026 ramp
+  fy2026_estimate_range:
+    bear: 15                              # production delay, 2H 2026 fully delayed
+    base: 35                              # 회사 가이던스 + 30K engine target with conservative ASP
+    bull: 60                              # 30K engines × $2,000 ASP + 신규 고객
+  source_links:
+    - "https://www.poet-technologies.com/news/poet-technologies-reports-third-quarter-2025-financial-results"
+    - "https://www.poet-technologies.com/news/poet-technologies-receives-5-million-production-order-for-800g-optical-engines"
+
+assumptions:
+  forecast_horizon_years: 10              # 2026-2035
+  output_currency: "USD"
+  price_basis: "nominal"
+  fx_assumption: "n/a (USD functional currency)"
+  inflation_assumption: "IMF WEO US CPI 평균 2.3% (2025년 release 추정, 미검증)"
+  organic_only: true                      # 미래 M&A 가정 불포함 — 그러나 회사가 $625M 자본으로 M&A 추진 표명, 본 추정은 organic만
+  cycle_sensitive: true                   # AI/데이터센터 capex cycle 2-3년 영향
+  base_year_cycle_normal: false           # 2025는 pre-commercial 단계 (cycle 아닌 단계 전환)
+  base_year_warning: |
+    2025 actual $1.07M base는 micro-revenue → CAGR 절대값 비정상적으로 큼.
+    더 의미 있는 비교는 2026E ($35M Base) 기준 9년 CAGR. 두 기준 모두 보고.
+
+# ==========================================
+# Top-Down (Phase 1)
+# ==========================================
+
+top_down:
+
+  primary_market:
+    market_definition: "Silicon Photonics (global)"
+    base_year_market_size_usd_bn:
+      sources:
+        - source: "Mordor Intelligence (2025) [S6]"
+          value_2025_usd_bn: 3.11
+          cagr_2025_2030: 0.272
+          value_2030_usd_bn: 10.36
+        - source: "MarketsandMarkets (2025) [S7]"
+          value_2025_usd_bn: 2.65
+          cagr_to_2030: 0.295
+          value_2030_usd_bn: 9.65
+        - source: "Fortune Business Insights (2025) [S8]"
+          value_2025_usd_bn: 3.27
+        - source: "DataM Intelligence [S9]"
+          value_2035_usd_bn: 34.34
+          cagr_2026_2035: 0.296
+        - source: "Market Research Future [S10]"
+          value_2035_usd_bn: 40.03
+          cagr_2025_2035: 0.260
+      consensus_2025_usd_bn: 3.0           # 평균 (Mordor + M&M + Fortune mid)
+      consensus_cagr_2025_2035: 0.260      # 보수적 (Market Research Future 채택)
+      consensus_2035_usd_bn: 30.3          # 3.0 × 1.26^10
+    company_share_2025: 0.000357           # 1.07 / 3,000 (극소)
+    share_path:
+      bear: [0.000357, 0.0066]             # 200/30,300 — slow penetration
+      base: [0.000357, 0.0231]             # 700/30,300 — multi-customer success
+      bull: [0.000357, 0.0500]             # ⚠ ceiling 5%로 cap — 산식 raw는 0.0594 (1800/30,300)
+    share_ceiling: 0.05                    # ⚠ Bull은 ceiling binding — cap 적용 필요 (TEM과 다름)
+    share_ceiling_basis: |
+      Silicon photonics 시장은 Marvell, Broadcom, Coherent, Lumentum, Cisco/Acacia 등 거대 기존 강자
+      다수. POET 같은 신규 진입자가 5% 이상 점유 어려움. 자연독점 아닌 fragmented oligopoly.
+
+  secondary_market_validation:
+    market_definition: "AI Optical Transceiver / Optical Interconnect (cross-check)"
+    sources:
+      - source: "DataM (AI optical interconnect) [S11]"
+        value_2025_usd_bn: 3.75
+        cagr_to_2033: 0.219
+        value_2033_usd_bn: 18.36
+      - source: "360iresearch (AI optical transceiver) [S12]"
+        value_2025_usd_bn: 3.71
+        cagr_to_2032: 0.198
+        value_2032_usd_bn: 13.12
+    note: |
+      AI optical 시장과 silicon photonics 시장은 부분 겹침 (silicon photonics가 broader).
+      POET addressable는 silicon photonics 안의 high-speed optical engine subset (~30-40%).
+      Sensitivity 분석에서 "addressable subset" 가정 명시.
+
+  addressable_subset_sensitivity:
+    note: "silicon photonics market 대비 POET addressable subset 비중 — analyst assumption (출처 없음)"
+    bear_25pct:
+      addressable_market_2025_usd_bn: 0.75      # 3.0 × 0.25
+      implied_current_share: 0.0014
+      bull_2035_share: 0.0500                   # ceiling
+      bull_2035_revenue_usd_mm: 379             # 0.0500 × 0.75 × 10.09
+    base_35pct:
+      addressable_market_2025_usd_bn: 1.05
+      implied_current_share: 0.001
+      bull_2035_share: 0.0500
+      bull_2035_revenue_usd_mm: 530
+    bull_50pct:
+      addressable_market_2025_usd_bn: 1.50
+      implied_current_share: 0.0007
+      bull_2035_share: 0.0500
+      bull_2035_revenue_usd_mm: 757
+
+# ==========================================
+# Bottom-Up (Phase 2) — Pre-commercial 특수성
+# ==========================================
+
+bottom_up:
+
+  segment_optical_engines:
+    label: "Optical Engines & Transceivers (Primary segment)"
+    revenue_formula: "units_shipped × asp_per_unit"
+
+    units_shipped_path:
+      year_2026_planned: 30000              # 회사 계획 [S2]
+      bear_path:
+        2026: 12000                         # production delay → 50% miss
+        2030: 65000
+        2035: 130000
+      base_path:
+        2026: 30000                         # 회사 계획 그대로
+        2030: 250000                        # multi-customer ramp
+        2035: 450000
+      bull_path:
+        2026: 35000                         # 회사 계획 + 신규 design wins
+        2030: 600000
+        2035: 1000000
+
+    asp_per_unit_usd_path:
+      2026:
+        bear: 1250                          # 800G mix 다수
+        base: 1200
+        bull: 1700                          # 1.6T premium 일찍
+      2030:
+        bear: 1100                          # 가격 압박 (mass production deflation)
+        base: 1400                          # 1.6T mix shift
+        bull: 1700
+      2035:
+        bear: 950
+        base: 1500                          # high-end 신제품 출시
+        bull: 1800
+
+    revenue_check_2026_usd_mm:
+      bear: 15                              # 12,000 × $1,250 = $15M ✓
+      base: 36                              # 30,000 × $1,200 = $36M (≈$35M)
+      bull: 60                              # 35,000 × $1,700 = $60M ✓ (rounding)
+
+  resource_constraint_check:
+    foundry_capacity:
+      status: "TSMC + GlobalFoundries 의존. 2026 30K capacity 확정."
+      hard_or_soft_cap: "Soft Cap"
+      bull_2030_600K_units: |
+        Bull 2030 600K units 위해 foundry capacity 20x 확장 필요. Lead time 18-24개월 (allocation).
+        Soft cap — 자본·계약으로 확보 가능하나 실현 시점 위험. cap 적용 안 함, ramp risk 명시.
+    engineering_headcount:
+      status: "약 80명 (2025년 기준 추정). 신제품 design 사이클 12-18개월"
+      hard_or_soft_cap: "Soft Cap"
+    qualification_timeline:
+      status: "Customer qualify 6-12개월. 신규 고객 추가 시 매번 발생"
+      hard_or_soft_cap: "Soft Cap"
+    capital_runway:
+      status: "총 $625M+ 누적 자본 (Q4 2025 + 2026 1월). 분기 burn ~$15-20M → runway 8-10년"
+      hard_or_soft_cap: "n/a"
+    competitive_response:
+      status: "Marvell, Broadcom 등 거대 강자가 in-house silicon photonics 가속 시 POET 진입 차단"
+      hard_or_soft_cap: "Hard Cap (외생적)"
+      bull_cap_applied: |
+        ⚠ Bull share 5.94% (raw)는 ceiling 5% 초과 → cap 적용해 5.0% × $30.3B = $1,515M
+        Bull 2035 매출 = min(BU raw $1,800M, TD ceiling cap $1,515M) = $1,515M
+
+# ==========================================
+# Sanity Check 설정
+# ==========================================
+
+sanity_checks:
+  - name: share_ceiling
+    rule: "각 시나리오 점유율이 5%(silicon photonics fragmented oligopoly) 초과 시 cap"
+    expected_result: "Bull 시나리오에서 cap 적용 (raw 5.94% → 5.0%)"
+  - name: segment_sum_match
+    rule: "단일 segment이므로 자동 통과"
+  - name: currency_consistency
+    rule: "USD nominal 통일"
+  - name: fx_inflation_consistency
+    rule: "USD functional, FX 노출 거의 없음 (캐나다 본사이지만 USD 보고)"
+  - name: market_penetration_limit
+    rule: "Bull 2035 1M units / 글로벌 AI 광 트랜시버 수요 비교"
+    expected_result: "글로벌 800G/1.6T 수요 약 5-10M units/year (2030+) → POET 1M = 10-20% — borderline"
+  - name: capital_runway
+    rule: "분기 burn × forecast quarter 수 < cash on hand + financings"
+    expected_result: "$625M / $15M per quarter = 40+ quarters runway → ✓ Pass"
+  - name: base_year_anomaly
+    rule: "2025 base $1.07M은 pre-commercial → 2026 base 사용 비교 권장"
+    expected_result: "두 base 모두 보고"
+  - name: organic_vs_ma_consistency
+    rule: "회사가 $625M 자본으로 M&A 표명 — organic 추정과 충돌 가능"
+    expected_result: "본 추정은 organic만 — M&A 시 위로 수정 가능 명시"
+  - name: source_diversity                          # v3 신규 (Multi-Category Cross-Validation)
+    rule: "5-카테고리 분포 (a 시장리서치 / b 회사IR / c Peer매출 / d 정부·규제 / e 학술·분석가)에서 ≥3 카테고리에 ≥1 출처면 Pass, ≥5 카테고리면 ★★★ Best"
+    expected_result: "★★★ Best — 5 카테고리 모두 ≥ 1 출처 ([S6]-[S10] a, [S1]-[S4]+[S18] b, [S19] c, [S17]+[S20] d, [S21] e). Sensitivity 폭 ±25-30%"
+    related_source_playbook: "C:\\Users\\HP\\research\\source_playbook.md"
+
+# ==========================================
+# Reconciliation 가중치
+# ==========================================
+
+reconciliation:
+  weight_topdown: 0.5
+  weight_bottomup: 0.5                      # pre-commercial 기업은 BU도 신뢰도 제한적 — 균형
+  acceptable_gap_pct: 0.25                  # advisor 권고 hybrid·early-stage 기준 ±25%
+  blended_method: "weighted_average"
+
+# ==========================================
+# 핵심 가정·리스크
+# ==========================================
+
+key_assumptions:
+  - "2025 base year $1.07M actual은 pre-commercial → CAGR 절대값 비정상. 2026E base ($35M) 기준 9Y CAGR이 더 의미"
+  - "Base case 2030 매출 $300M (250K units × $1,400 ASP) — Q3 2025 production order 기반 multi-customer ramp"
+  - "Bull 시나리오는 silicon photonics 점유율 5% ceiling 적용 (raw 5.94% → $1,515M)"
+  - "Cap 기준: Hard(competitive ceiling, regulatory) vs Soft(foundry capacity, headcount, qualification)"
+  - "M&A 효과 불포함 — 회사 $625M 자본 활용 M&A 추진 표명, 발생 시 추정 위로"
+  - "Data source: silicon photonics 시장 5-source 평균 $3.0B (2025), CAGR 26%(보수)"
+
+key_risks:
+  - "Production qualification 지연 — 2H 2026으로 timeline shift (China 이동 영향)"
+  - "고객 집중 — 현재 알려진 production order 2개 customer 의존, 1개 변심 시 매출 -50%"
+  - "경쟁 — Marvell, Broadcom 등 in-house silicon photonics 가속 시 design win 잠식"
+  - "Cash burn — 매출 ramp 지연 시 추가 dilutive financing 필요 (현재 runway 8-10년이지만)"

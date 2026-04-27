@@ -1,0 +1,22 @@
+# CAGR Estimation System — Python Dependencies
+# Install: pip install -r requirements.txt
+
+# Core (필수)
+pyyaml>=6.0          # inputs.yaml, industry templates 로딩
+jinja2>=3.1          # report 템플릿 렌더링
+
+# Data handling (선택, Phase A에서 권장)
+pandas>=2.0          # 매출 path table, segment aggregation
+numpy>=1.24          # 산술
+
+# Data fetching (Phase A 후순위, B 본격)
+yfinance>=0.2        # 글로벌 시세·기본 재무
+requests>=2.31       # API 호출 (ECOS, IMF 등)
+
+# Excel 출력 (Phase B)
+openpyxl>=3.1        # model.xlsx 자동 채움
+
+# Optional (Phase C — 한국 데이터)
+# OpenDartReader>=0.2.0   # 한국 DART 공시
+# dart-fss>=0.4.4         # 한국 DART 추가
+# pandas-datareader>=0.10  # IMF / World Bank

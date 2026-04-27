@@ -1,0 +1,135 @@
+# Healthcare AI Hybrid — Diagnostics + Data Licensing
+# Tempus AI, Veracyte, NeoGenomics 같은 hybrid 기업에 재사용 가능
+# 두 부문이 완전히 다른 driver를 가지므로 segment 분리 필수
+
+industry: healthcare_ai_hybrid
+description: |
+  Genomic diagnostics(검사 사업)와 healthcare data/AI licensing(데이터 사업)을
+  결합한 hybrid 모델. 단순 제약 또는 단순 SaaS template으로는 fit이 안 됨.
+
+segments:
+
+  genomics:
+    label: "Genomic Diagnostics"
+    revenue_formula: "test_volume × asp_per_test × payer_collection_rate"
+    volume_drivers:
+      - test_volume_oncology         # 종양학 검사 건수
+      - test_volume_hereditary       # 유전성 검사 건수
+      - test_volume_other            # 기타 (감염성, 약물유전체 등)
+    price_drivers:
+      - asp_per_test                 # 검사당 평균 매출 (gross)
+      - payer_mix                    # 보험사·메디케어·자비 구성
+      - reimbursement_rate           # CMS·보험사 평균 보상률
+    key_kpis:
+      - lab_capacity_utilization
+      - revenue_per_test_net
+      - hospital_account_growth
+      - cms_coverage_codes_count
+    resource_constraints:
+      - lab_throughput_capacity      # 검사 처리 능력 (확장 lead time 1-2년)
+      - sales_force_size             # 종양학 영업 인력
+      - cms_lcd_approval_timeline    # 신규 검사 보험 코드 승인
+    share_ceiling_default: 0.25      # 종양학 분자진단은 fragmented (Foundation Medicine, Guardant 등 다수 경쟁)
+    market_definition_hint: "Precision Genomic Testing 또는 Oncology Molecular Diagnostics"
+    recommended_market_sources:
+      - "Precedence: precision genomic testing market"
+      - "Grand View: precision genomic testing market"
+      - "MarketsandMarkets: precision diagnostics & medicine"
+
+  data_and_applications:
+    label: "Data & Applications (Healthcare AI/Data Licensing)"
+    revenue_formula: "active_contracts × avg_contract_value × NRR"
+    volume_drivers:
+      - active_pharma_contracts      # 활성 제약사 계약 수
+      - new_contract_acquisitions
+      - dataset_size_growth          # 검사·EHR 결합 unique patients
+      - software_subscription_seats  # AI 응용 (Tempus One, Lens 등)
+    price_drivers:
+      - avg_contract_value
+      - data_licensing_per_dataset
+      - software_subscription_arpu
+    key_kpis:
+      - net_revenue_retention        # SaaS 형태로 적용
+      - top_pharma_customer_concentration   # 상위 5개 고객 매출 비중
+      - rwe_use_cases_per_contract
+      - llm_api_call_volume          # AI 응용 활성도
+    resource_constraints:
+      - data_engineering_headcount
+      - regulatory_approval_throughput   # FDA, HIPAA, EU AI Act 컴플라이언스
+      - de_identified_data_quality
+    share_ceiling_default: 0.20      # Real-World Evidence + healthcare AI는 fragmented
+    market_definition_hint: "Real-World Evidence + AI in Healthcare Data subset"
+    recommended_market_sources:
+      - "MarketsandMarkets: AI in healthcare"
+      - "Grand View: AI in healthcare"
+      - "Credence: data democratization in healthcare"
+
+reconciliation_notes: |
+  두 부문의 시장을 합쳐도 일반적인 'Precision Medicine TAM'과 정확히 일치하지 않음.
+  Top-down 권장 접근:
+    (a) Precision Medicine을 통합 TAM으로 두고 회사 전체 점유율 단순 추정 (간단·러프)
+    (b) Genomics는 Genomic Testing 시장 × 점유율, Data는 Healthcare AI/Data 시장 × 점유율로 부문별
+        TD 후 합산 (정교·복잡)
+  MVE 1차 통과는 (a) + (b)를 모두 산출해 격차 비교 권장.
+
+cycle_sensitivity: low
+  # 검사·데이터 사업은 경기 cycle보다 임상 가이드라인·보험 정책 변화 영향이 큼
+
+regulatory_dependence: high
+  # CMS LCD 가격 책정, FDA AI/SaMD 규제, EU AI Act, HIPAA가 매출에 직접 영향
+
+# ==========================================
+# v3 추가: Multi-Category Source Recommendations
+# 자세한 인덱스: source_playbook.md
+# ==========================================
+
+recommended_sources_by_category:
+  a_market_research:
+    - "Precedence Research — Precision Medicine, Precision Genomic Testing"
+    - "Mordor Intelligence — Precision Medicine"
+    - "MarketsandMarkets — AI in Healthcare, Genetic Testing"
+    - "Towards Healthcare — Precision Medicine"
+    - "Grand View Research — Genomics, AI in Healthcare"
+
+  b_company_ir:
+    - "SEC EDGAR 10-K, S-1 (대상 기업)"
+    - "분기 IR presentation (회사 IR 페이지)"
+    - "Earnings call transcript (Seeking Alpha)"
+    - "10-K Risk Factors의 시장 정의 (TAM 자체 정의)"
+
+  c_peer_revenue:
+    diagnostics:
+      - "Foundation Medicine (Roche 자회사)"
+      - "Guardant Health"
+      - "Natera"
+      - "Veracyte"
+      - "Exact Sciences"
+      - "NeoGenomics"
+    data_licensing:
+      - "IQVIA Holdings (Real-World Solutions segment)"
+      - "Veeva Systems (R&D Suite)"
+      - "Komodo Health (비상장 — Crunchbase)"
+      - "Truveta (비상장)"
+      - "Datavant (비상장)"
+
+  d_government_regulatory:
+    - "FDA — Real-World Evidence Program guidance"
+    - "FDA — SaMD (Software as a Medical Device) guidance"
+    - "CMS — LCD pricing, reimbursement codes"
+    - "NIH / NCI — SEER cancer statistics"
+    - "IQVIA Institute — Real-World Evidence reports"
+    - "EMA — RWE guideline (EU)"
+    - "한국 건강보험심사평가원 (한국 분석 시)"
+    - "EU AI Act (regulatory timeline)"
+
+  e_academic_industry:
+    - "PubMed — RWE methodology 논문"
+    - "NEJM, JAMA, Lancet — top medical journals"
+    - "Stat News — 헬스케어 전문 매체"
+    - "Endpoints News — 제약 전문"
+    - "Evaluate Pharma — life sciences R&D budget"
+
+  diversity_grade_target: "★★★ Best (5 카테고리 모두 ≥ 1)"
+  notes: |
+    헬스케어는 5 카테고리 모두 무료 자원 풍부 — best case 산업.
+    특히 (d) FDA·NIH·CMS 1차 통계와 (c) 다수 상장 직접 경쟁사가 강력.
